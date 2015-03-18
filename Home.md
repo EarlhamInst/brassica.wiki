@@ -2,6 +2,8 @@
 
 ## Setting up the development environment
 
+A development environment will enable you to run a local copy of BIP, perform development work and introduce changes in the database.
+
 ### Basic requirements and configuration
 
 Brassica Information Portal is a Ruby on Rails 4 application. The base requirements for setting up and operating a local deployment are as follows:
