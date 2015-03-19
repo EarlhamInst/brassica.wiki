@@ -20,12 +20,12 @@ Importing the CropstoreDB data as a development environment in BIP requires a se
 * bootstrap the database: `rake db:drop db:create`
 * Import the CropstoreDB dump into your empty PostgreSQL database: `pg_restore -O -d brassica_development -U <your_user_name> db/cropstore_web_pg.dump`. Note that you need to replace `brassica_development` with the name of your PostgreSQL database as specified in `database.yml`.
 * Perform initial curation:
-  * `rake curate:purge_empty_tables`
-  * `rake curate:purge_empty_columns`
-  * `rake curate:purge_placeholder_records`
+  * `bin/rake curate:purge_empty_tables`
+  * `bin/rake curate:purge_empty_columns`
+  * `bin/rake curate:purge_placeholder_records`
 * Add Rails migration stack table to the DB and populate it with initial values: `psql -f db/prepare_db.sql brassica_development` (again, replace `brassica_development` with the name of your DB).
 * Run the remaining migrations: `rake db:migrate`
 * Bootstrap the plant taxonomy: `rake obo:taxonomy`
 * Run additional curation tasks:
-  * `rake curate:plant_taxonomy` (note that this might be a time-consuming task)
-  * `rake curate:fix_sny1`
+  * `bin/rake curate:plant_taxonomy` (note that this might be a time-consuming task)
+  * `bin/rake curate:fix_sny1`
