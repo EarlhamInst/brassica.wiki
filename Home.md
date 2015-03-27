@@ -29,3 +29,4 @@ Importing the CropstoreDB data as a development environment in BIP requires a se
 * Run additional curation tasks:
   * `bin/rake curate:plant_taxonomy` (note that this might be a time-consuming task)
   * `bin/rake curate:fix_sny1`
+  * `bin/rake curate:add_missing_plant_parts`
