@@ -18,7 +18,7 @@ In order to set up a development environment, first install Ruby and PostgreSQL 
 Importing the CropstoreDB data as a development environment in BIP requires a sequence of actions which are described below. As a starting point, the database has been converted into a PostgreSQL dump and is included in the application tree (as `db/cropstore_web_pg.dump`). In the course of the project we are preparing a set of curation tasks which convert the existing data to match the updated model. To import and curate the database, do the following:
 
 * bootstrap the database: `rake db:drop db:create`
-* Import the CropstoreDB dump into your empty PostgreSQL database: `pg_restore -O -d brassica_development -U `whoami` db/cropstore_web_pg.dump`. Note that you need to replace `brassica_development` with the name of your PostgreSQL database as specified in `database.yml`.
+* Import the CropstoreDB dump into your empty PostgreSQL database: `pg_restore -O -d brassica_development -U <username> db/cropstore_web_pg.dump`. Note that you need to replace `brassica_development` with the name of your PostgreSQL database as specified in `database.yml`.
 * Perform initial curation:
   * `bin/rake curate:purge_empty_tables`
   * `bin/rake curate:purge_empty_columns`
