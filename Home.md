@@ -6,12 +6,15 @@ A development environment will enable you to run a local copy of BIP, perform de
 
 ### Basic requirements and configuration
 
-Brassica Information Portal is a Ruby on Rails 4 application. The base requirements for setting up and operating a local deployment are as follows:
+Brassica Information Portal is a Ruby on Rails 4 application. The base requirements for setting up and operating a local deployment are given below:
 
-* Ruby 2.2.0 or later
-* PostgreSQL 9.1 or later (local server)
+* Ruby (MRI) 2.2.0 or later
+* PostgreSQL 9.1 or later (local server): postgresql, libpq-dev
+* Elasticsearch 1.4.3, Java 7
 
 In order to set up a development environment, first install Ruby and PostgreSQL in a manner appropriate to your system, then clone the GIT repository to your local computer. You need to configure your Rails application deployment - as a minimum, you need to set up `conf/database.yml` to point to your local database instance (see [http://guides.rubyonrails.org/configuring.html](http://guides.rubyonrails.org/configuring.html) for detailed instructions on how to do this.
+
+To setup an ElasticSearch server, see instruction in the main README file: https://github.com/eSpectrum-IT/brassica
 
 ### Importing and curating the CropstoreDB dump
 
@@ -27,6 +30,6 @@ Importing the CropstoreDB data as a development environment in BIP requires a se
 * Run the remaining migrations: `rake db:migrate`
 * Bootstrap the plant taxonomy: `rake obo:taxonomy`
 * Run additional curation tasks:
-  * `bin/rake curate:plant_taxonomy` (note that this might be a time-consuming task)
+  * `bin/rake curate:plant_taxonomy`
   * `bin/rake curate:fix_sny1`
   * `bin/rake curate:add_missing_plant_parts`
