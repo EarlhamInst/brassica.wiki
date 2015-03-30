@@ -29,6 +29,9 @@ Importing the CropstoreDB data as a development environment in BIP requires a se
 * Add Rails migration stack table to the DB and populate it with initial values: `psql -f db/prepare_db.sql brassica_development` (again, replace `brassica_development` with the name of your DB).
 * Run the remaining migrations: `rake db:migrate`
 * Bootstrap the plant taxonomy: `rake obo:taxonomy`
+* Now you need to have the elastic search server up and running, so pleas install it and run:
+  * `sudo service elasticsearch start` (or an equivalent in your OS)
+  * `rake environment elasticsearch:import:all`
 * Run additional curation tasks:
   * `bin/rake curate:plant_taxonomy`
   * `bin/rake curate:fix_sny1`
