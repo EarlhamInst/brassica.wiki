@@ -16,7 +16,23 @@ In order to set up a development environment, first install Ruby and PostgreSQL 
 
 To setup an ElasticSearch server, see instruction in the main README file: https://github.com/eSpectrum-IT/brassica
 
+### Preparing development database version
+
+* As mentioned before, you need to have the elastic search server up and running, so please install it and run:
+  * `sudo service elasticsearch start` (or an equivalent in your OS)
+* `rake app:bootstrap` (and say yes. when prompted)
+
+Now, you are ready to run the local development server and it should work. In ase you'd also like to run `rspec` specification tests, you need to:
+
+* `rake db:test:prepare` (this will reuse development db schema, not data, for your test suite)
+* `rspec`
+
+In any case when Ruby complains about `rake` version or similar, it might help to prepend all `rake` or `rspec` calls with `bundle exec` "localization", like:
+* `bundle exec rake db:test:prepare`
+
 ### Importing and curating the CropstoreDB dump
+
+***WARNING*** The instruction below is obsolete and you don't need it anymore. It is left here for archiving :).
 
 Importing the CropstoreDB data as a development environment in BIP requires a sequence of actions which are described below. As a starting point, the database has been converted into a PostgreSQL dump and is included in the application tree (as `db/cropstore_web_pg.dump`). In the course of the project we are preparing a set of curation tasks which convert the existing data to match the updated model. To import and curate the database, do the following:
 
