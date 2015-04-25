@@ -30,25 +30,6 @@ Now, you are ready to run the local development server and it should work. In as
 In any case when Ruby complains about `rake` version or similar, it might help to prepend all `rake` or `rspec` calls with `bundle exec` "localization", like:
 * `bundle exec rake db:test:prepare`
 
-### Importing and curating the CropstoreDB dump
+### Optimizing local PostgreSQL server
 
-***WARNING*** The instruction below is obsolete and you don't need it anymore. It is left here for archiving :).
-
-Importing the CropstoreDB data as a development environment in BIP requires a sequence of actions which are described below. As a starting point, the database has been converted into a PostgreSQL dump and is included in the application tree (as `db/cropstore_web_pg.dump`). In the course of the project we are preparing a set of curation tasks which convert the existing data to match the updated model. To import and curate the database, do the following:
-
-* bootstrap the database: `rake db:drop db:create`
-* Import the CropstoreDB dump into your empty PostgreSQL database: `pg_restore -O -d brassica_development -U <username> db/cropstore_web_pg.dump`. Note that you need to replace `brassica_development` with the name of your PostgreSQL database as specified in `database.yml`.
-* Perform initial curation:
-  * `bin/rake curate:purge_empty_tables`
-  * `bin/rake curate:purge_empty_columns`
-  * `bin/rake curate:purge_placeholder_records`
-* Add Rails migration stack table to the DB and populate it with initial values: `psql -f db/prepare_db.sql brassica_development` (again, replace `brassica_development` with the name of your DB).
-* Run the remaining migrations: `rake db:migrate`
-* Bootstrap the plant taxonomy: `rake obo:taxonomy`
-* Now you need to have the elastic search server up and running, so pleas install it and run:
-  * `sudo service elasticsearch start` (or an equivalent in your OS)
-  * `rake environment elasticsearch:import:all`
-* Run additional curation tasks:
-  * `bin/rake curate:plant_taxonomy`
-  * `bin/rake curate:fix_sny1`
-  * `bin/rake curate:add_missing_plant_parts`
+Out-of-the-box PSQL setup is fairly conservative. If you'd like to make it a little bit more efficient (and resources consuming), see Piotr's ideas here: https://github.com/eSpectrum-IT/brassica/issues/169.
