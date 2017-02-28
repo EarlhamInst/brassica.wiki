@@ -12,7 +12,7 @@ matching specific user requirements.
 In order to fetch trial scoring data the following [script](https://github.com/TGAC/brassica/blob/trial-analysis-script-york/public/client_example/trial_analysis_YorkAT.rb) can be used.
 
 ```bash
-$ ruby trial_analysis_YorkAT.rb <trial name> <API key>
+$ ruby trial_analysis_YorkAT.rb trial-name api-key > output.tsv
 ```
 
 ## Trait scoring submission
@@ -22,5 +22,5 @@ allows to submit trial scoring without the need to use interactive forms. Submis
 a CSV file (see [example](https://github.com/TGAC/brassica/blob/master/public/client_example/tocopherols.csv)).
 
 ```bash
-$ ruby bip_client_example.rb <input file (CSV)> <API key>
+$ ruby bip_client_example.rb csv-input-file api-key
 ```
